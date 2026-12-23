@@ -10,16 +10,21 @@ def analyze_csv(file_path, chunksize=1000):
     total_chunks = 0
     total_rows = 0
 
-    start_time = time.time()
+    start_time = time.perf_counter()
 
     for chunk in pd.read_csv(file_path, chunksize=chunksize):
 
         total_chunks += 1
         total_rows += len(chunk)
 
-    end_time = time.time()
+    end_time = time.perf_counter()
 
     reading_time = end_time - start_time
+    average_access_time = (
+        round(reading_time / total_rows * 10_000, 4)
+        if total_rows
+        else "N/A (no data rows)"
+    )
 
     missing_counts = {}
 
@@ -132,6 +137,7 @@ def analyze_csv(file_path, chunksize=1000):
         "Columns": len(data.columns),
         "Chunks": total_chunks,
         "Chunk size": chunksize,
-        "Reading time (s)": round(reading_time, 2)
+        "Reading time (s)": round(reading_time, 2),
+        "Average access time per 10,000 rows (s)": average_access_time
     }
     return statistics_df, missing_values_df, info

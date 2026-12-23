@@ -1,4 +1,5 @@
 """Threaded RAID 0, 1, 5, 6, 10 simulation."""
+from concurrent.futures import ThreadPoolExecutor
 import os
 import time
 import threading
@@ -14,17 +15,42 @@ def check_disks(raid_level, num_disks):
 
 
 def read_blocks(filename, block_size_kb, max_blocks):
-    """Read the file block by block. All blocks get the same size."""
+    """Read blocks concurrently, preserving order and padding the final block."""
     block_size = block_size_kb * 1024
-    blocks = []
-    with open(filename, "r", encoding="latin-1", newline="") as f:
-        while len(blocks) < max_blocks:
-            block = f.read(block_size)
-            if not block:
-                break
-            padding = "\0" * (block_size - len(block))
-            blocks.append(block + padding)
-    return blocks
+    if block_size <= 0:
+        raise ValueError("block_size_kb must be positive")
+
+    file_size = os.path.getsize(filename)
+    block_count = min((file_size + block_size - 1) // block_size, max_blocks)
+    if block_count <= 0:
+        return []
+
+    worker_count = min(32, block_count)
+    partition_size = (block_count + worker_count - 1) // worker_count
+    partitions = [
+        (start, min(start + partition_size, block_count))
+        for start in range(0, block_count, partition_size)
+    ]
+
+    def read_partition(bounds):
+        start, end = bounds
+        blocks = []
+        with open(filename, "rb") as f:
+            f.seek(start * block_size)
+            for _ in range(start, end):
+                raw_block = f.read(block_size)
+                if not raw_block:
+                    break
+                block = raw_block.decode("latin-1")
+                blocks.append(block + "\0" * (block_size - len(block)))
+        return blocks
+
+    with ThreadPoolExecutor(max_workers=len(partitions)) as executor:
+        return [
+            block
+            for partition in executor.map(read_partition, partitions)
+            for block in partition
+        ]
 
 
 def to_bits(text):

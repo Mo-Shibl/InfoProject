@@ -1,3 +1,4 @@
+import math as m
 """RAID calculator functions."""
 
 def rotational_latency_ms(rpm):
@@ -48,16 +49,9 @@ def usable_capacity_gb(num_disks, disk_size_gb, raid_level):
         return (num_disks // 2) * disk_size_gb
 
 
-def round_up(value):
-    number = int(value)
-    if number < value:
-        number = number + 1
-    return number
-
-
 def disks_for_capacity(required_gb, disk_size_gb):
-    return round_up(required_gb / disk_size_gb)
+    return m.ceil(required_gb / disk_size_gb)
 
 
 def disks_for_performance(required_iops, iops_per_disk, utilize=100):
-    return round_up(required_iops / (iops_per_disk * utilize / 100))
+    return m.ceil(required_iops / (iops_per_disk * utilize / 100))
