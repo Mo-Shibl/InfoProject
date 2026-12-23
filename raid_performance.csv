@@ -1,0 +1,4 @@
+RAID Type,Read Time,Write Time,Total IOPS
+RAID 0,0.157,0.191,573.7
+RAID 1,0.17,0.803,205.7
+RAID 5,0.163,2.314,80.7
