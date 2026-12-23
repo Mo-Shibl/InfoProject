@@ -1,4 +1,5 @@
 salaries.csv
+data/sample_dataset.csv
 __pycache__/
 tmp/
 _avast_/

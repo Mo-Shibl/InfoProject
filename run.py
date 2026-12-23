@@ -13,10 +13,10 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-import raid_calculations as calc
-import raid_simulation as sim
-import data_analysis as da
-import raid_charts as charts
+from modules import raid_calculations as calc
+from modules import raid_simulation as sim
+from modules import data_analysis as da
+from modules import visualization as charts
 
 ALL_LEVELS = ["RAID 0", "RAID 1", "RAID 5", "RAID 6", "RAID 10"]
 REPORTS_DIR = "reports"
