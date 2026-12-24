@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 import os
 import time
 import threading
+import math as m
 
 
 def check_disks(raid_level, num_disks):
@@ -21,12 +22,12 @@ def read_blocks(filename, block_size_kb, max_blocks):
         raise ValueError("block_size_kb must be positive")
 
     file_size = os.path.getsize(filename)
-    block_count = min((file_size + block_size - 1) // block_size, max_blocks)
+    block_count = min(m.ceil(file_size / block_size), max_blocks)
     if block_count <= 0:
         return []
 
     worker_count = min(32, block_count)
-    partition_size = (block_count + worker_count - 1) // worker_count
+    partition_size = m.ceil(block_count / worker_count)
     partitions = [
         (start, min(start + partition_size, block_count))
         for start in range(0, block_count, partition_size)
