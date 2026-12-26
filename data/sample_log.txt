@@ -1,0 +1,96 @@
+=== RAID Simulation Log ===
+
+[RAID 0] (8 disks, 24 blocks, 64 KB)
+Disk 0 wrote 3 blocks
+Disk 1 wrote 3 blocks
+Disk 2 wrote 3 blocks
+Disk 3 wrote 3 blocks
+Disk 4 wrote 3 blocks
+Disk 5 wrote 3 blocks
+Disk 6 wrote 3 blocks
+Disk 7 wrote 3 blocks
+Disk 0 read 3 blocks
+Disk 1 read 3 blocks
+Disk 2 read 3 blocks
+Disk 3 read 3 blocks
+Disk 4 read 3 blocks
+Disk 5 read 3 blocks
+Disk 6 read 3 blocks
+Disk 7 read 3 blocks
+Result: ReadTime=0.0289s, WriteTime=0.0314s, TotalTime=0.0603s, EffectiveIOPS=795.38
+
+[RAID 1] (8 disks, 24 blocks, 64 KB)
+Disk 0 wrote 24 blocks
+Disk 1 wrote 24 blocks
+Disk 2 wrote 24 blocks
+Disk 3 wrote 24 blocks
+Disk 4 wrote 24 blocks
+Disk 5 wrote 24 blocks
+Disk 6 wrote 24 blocks
+Disk 7 wrote 24 blocks
+Disk 0 read 3 blocks
+Disk 1 read 3 blocks
+Disk 2 read 3 blocks
+Disk 3 read 3 blocks
+Disk 4 read 3 blocks
+Disk 5 read 3 blocks
+Disk 6 read 3 blocks
+Disk 7 read 3 blocks
+Result: ReadTime=0.0324s, WriteTime=0.2328s, TotalTime=0.2651s, EffectiveIOPS=181.04
+
+[RAID 5] (8 disks, 24 blocks, 64 KB)
+Disk 0 wrote 4 blocks
+Disk 1 wrote 4 blocks
+Disk 2 wrote 4 blocks
+Disk 3 wrote 4 blocks
+Disk 4 wrote 4 blocks
+Disk 5 wrote 4 blocks
+Disk 6 wrote 4 blocks
+Disk 7 wrote 4 blocks
+Disk 0 read 3 blocks
+Disk 1 read 3 blocks
+Disk 2 read 3 blocks
+Disk 3 read 3 blocks
+Disk 4 read 3 blocks
+Disk 5 read 3 blocks
+Disk 6 read 3 blocks
+Disk 7 read 3 blocks
+Result: ReadTime=0.0353s, WriteTime=2.9624s, TotalTime=2.9977s, EffectiveIOPS=16.01
+
+[RAID 6] (8 disks, 24 blocks, 64 KB)
+Disk 0 wrote 4 blocks
+Disk 1 wrote 4 blocks
+Disk 2 wrote 4 blocks
+Disk 3 wrote 4 blocks
+Disk 4 wrote 4 blocks
+Disk 5 wrote 4 blocks
+Disk 6 wrote 4 blocks
+Disk 7 wrote 4 blocks
+Disk 0 read 3 blocks
+Disk 1 read 3 blocks
+Disk 2 read 3 blocks
+Disk 3 read 3 blocks
+Disk 4 read 3 blocks
+Disk 5 read 3 blocks
+Disk 6 read 3 blocks
+Disk 7 read 3 blocks
+Result: ReadTime=0.0386s, WriteTime=2.3495s, TotalTime=2.3881s, EffectiveIOPS=20.10
+
+[RAID 10] (8 disks, 24 blocks, 64 KB)
+Disk 0 wrote 6 blocks
+Disk 1 wrote 6 blocks
+Disk 2 wrote 6 blocks
+Disk 3 wrote 6 blocks
+Disk 4 wrote 6 blocks
+Disk 5 wrote 6 blocks
+Disk 6 wrote 6 blocks
+Disk 7 wrote 6 blocks
+Disk 0 read 3 blocks
+Disk 1 read 3 blocks
+Disk 2 read 3 blocks
+Disk 3 read 3 blocks
+Disk 4 read 3 blocks
+Disk 5 read 3 blocks
+Disk 6 read 3 blocks
+Disk 7 read 3 blocks
+Result: ReadTime=0.0282s, WriteTime=0.0565s, TotalTime=0.0847s, EffectiveIOPS=566.83
